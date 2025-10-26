@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Score Checker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <div class="container">
+        <header class="header">
+            <h1>🔒 Privacy Score Checker</h1>
+            <p>Check your privacy and security score</p>
+        </header>
+
+        <div class="card">
+            <form id="privacyForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="Enter your username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                    <span class="toggle-password" onclick="togglePassword()">👁️</span>
+                </div>
+
+                <button type="submit" class="btn-submit">Check Privacy Score</button>
+            </form>
+        </div>
+
+        <div id="result" class="result-container" style="display: none;">
+            <h2>Your Privacy Score</h2>
+            <div class="score-display">
+                <div class="score-circle">
+                    <span id="scoreValue">0</span>
+                    <span class="score-total">/100</span>
+                </div>
+            </div>
+            
+            <div class="risk-badge" id="riskBadge">
+                <span id="riskLevel">Low</span>
+            </div>
+
+            <div class="recommendations">
+                <h3>📋 Recommendations</h3>
+                <ul id="recommendationsList"></ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
