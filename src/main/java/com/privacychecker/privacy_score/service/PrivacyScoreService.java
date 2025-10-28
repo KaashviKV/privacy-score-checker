@@ -20,22 +20,22 @@ public class PrivacyScoreService {
         int totalScore = 0;
         List<String> recommendations = new ArrayList<>();
         
-        // 1. Password Strength Analysis (40 points)
+        //Password Strength Analysis
         int passwordScore = analyzePassword(request.getPassword(), recommendations);
         totalScore += passwordScore;
         
-        // 2. Email Privacy Analysis (30 points)
+        //Email Privacy Analysis
         int emailScore = analyzeEmail(request.getEmail(), recommendations);
         totalScore += emailScore;
         
-        // 3. Username Privacy Analysis (30 points)
+        //Username Privacy Analysis
         int usernameScore = analyzeUsername(request.getUsername(), recommendations);
         totalScore += usernameScore;
         
-        // Determine risk level
+        //Determine risk level
         String riskLevel = determineRiskLevel(totalScore);
         
-        // Save to database
+        //Save to database
         PrivacyScore privacyScore = new PrivacyScore(
             request.getUsername(),
             request.getEmail(),
@@ -44,8 +44,7 @@ public class PrivacyScoreService {
             String.join("; ", recommendations)
         );
         repository.save(privacyScore);
-        
-        // Return response
+        //Return response
         return new PrivacyScoreResponse(
             totalScore,
             riskLevel,
@@ -61,7 +60,7 @@ public class PrivacyScoreService {
             return 0;
         }
         
-        // Length check (15 points)
+        //Length check
         if (password.length() >= 12) {
             score += 15;
         } else if (password.length() >= 8) {
@@ -72,7 +71,7 @@ public class PrivacyScoreService {
             recommendations.add("Password is too short (use 12+ characters)");
         }
         
-        // Complexity checks (25 points total)
+        //Complexity checks
         boolean hasUpper = password.matches(".*[A-Z].*");
         boolean hasLower = password.matches(".*[a-z].*");
         boolean hasDigit = password.matches(".*\\d.*");
@@ -101,13 +100,13 @@ public class PrivacyScoreService {
             return 0;
         }
         
-        // Basic email validation
+        //Basic email validation
         if (!email.matches("^[A-Za-z0-9+_.-]+@(.+)$")) {
             recommendations.add("Invalid email format");
             return 0;
         }
         
-        // Check for privacy-focused email providers (10 points)
+        //Check for privacy-focused email providers
         String[] privacyProviders = {"protonmail", "tutanota", "mailfence", "posteo"};
         for (String provider : privacyProviders) {
             if (email.toLowerCase().contains(provider)) {
@@ -120,7 +119,7 @@ public class PrivacyScoreService {
             recommendations.add("Consider using a privacy-focused email provider (ProtonMail, Tutanota)");
         }
         
-        // Check for personal information in email (10 points)
+        //Check for personal information in email
         String localPart = email.split("@")[0].toLowerCase();
         if (!containsPersonalInfo(localPart)) {
             score += 10;
@@ -128,7 +127,7 @@ public class PrivacyScoreService {
             recommendations.add("Avoid using personal information (name, birthdate) in your email");
         }
         
-        // Plus addressing support (10 points)
+        //Plus addressing support
         if (email.contains("+")) {
             score += 10;
         } else {
@@ -146,7 +145,7 @@ public class PrivacyScoreService {
             return 0;
         }
         
-        // Length check (10 points)
+        //Length check
         if (username.length() >= 8) {
             score += 10;
         } else {
@@ -154,14 +153,14 @@ public class PrivacyScoreService {
             score += 5;
         }
         
-        // Check for personal information (10 points)
+        //Check for personal information
         if (!containsPersonalInfo(username.toLowerCase())) {
             score += 10;
         } else {
             recommendations.add("Avoid using personal information in your username");
         }
         
-        // Uniqueness check (10 points)
+        //Uniqueness check
         if (username.matches(".*\\d.*") || username.matches(".*[_\\-].*")) {
             score += 10;
         } else {
@@ -172,11 +171,11 @@ public class PrivacyScoreService {
     }
     
     private boolean containsPersonalInfo(String text) {
-        // Common personal info patterns
+        //Common personal info patterns
         String[] personalPatterns = {
             "john", "jane", "smith", "admin", "user", "test",
-            "19\\d{2}", "20\\d{2}", // Years
-            "\\d{4}" // Potential birthdates
+            "19\\d{2}", "20\\d{2}", 
+            "\\d{4}" 
         };
         
         for (String pattern : personalPatterns) {
